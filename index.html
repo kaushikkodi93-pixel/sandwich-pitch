@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SANDWICH — Interactive Film Pitch Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0D0F',
+            surfaceCard: '#17171C',
+            surfaceHover: '#202027',
+            amberTungsten: '#D49B35',
+            creamPaper: '#F4F1EA',
+            mutedStone: '#A39E93',
+            crimsonAlert: '#C84B31'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #0D0D0F;
+      color: #F4F1EA;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+    .slide {
+      display: none;
+      animation: fadeSlide 0.3s ease-out forwards;
+    }
+    .slide.active {
+      display: flex;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .cinema-vignette {
+      background: radial-gradient(circle at center, rgba(13, 13, 15, 0) 55%, rgba(0, 0, 0, 0.72) 100%);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-creamPaper min-h-screen flex flex-col justify-between relative selection:bg-amberTungsten selection:text-obsidian">
+
+  <!-- Ambient Vignette -->
+  <div class="cinema-vignette fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Top Cinema Header Chrome -->
+  <header class="relative z-40 w-full border-b border-white/10 bg-obsidian px-4 sm:px-8 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="goToSlide(0)" class="font-serif font-bold text-lg sm:text-xl tracking-wider text-creamPaper hover:text-amberTungsten transition cursor-pointer">
+        SANDWICH
+      </button>
+      <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.2em] text-mutedStone">
+        // Director's Pitch Deck
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button type="button" onclick="goToSlide(1)" class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-lg bg-surfaceCard hover:bg-surfaceHover border border-white/10 text-amberTungsten transition cursor-pointer">
+        Index
+      </button>
+      <div class="inline-flex items-center gap-1 bg-surfaceCard border border-white/10 rounded-lg px-1.5 py-1">
+        <button id="topPrevBtn" type="button" onclick="prevSlide()" aria-label="Previous slide" class="px-2 py-0.5 rounded hover:bg-surfaceHover font-mono text-xs text-creamPaper disabled:opacity-30 transition cursor-pointer">
+          ←
+        </button>
+        <span id="slideCounter" class="font-mono text-xs text-amberTungsten tracking-widest px-1.5">
+          01 / 17
+        </span>
+        <button id="topNextBtn" type="button" onclick="nextSlide()" aria-label="Next slide" class="px-2 py-0.5 rounded hover:bg-surfaceHover font-mono text-xs text-amberTungsten transition cursor-pointer">
+          →
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Slide Viewport -->
+  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24 flex items-center justify-center">
+
+    <!-- ==================== SLIDE 01: TITLE & PROVOCATION ==================== -->
+    <section class="slide active flex-col justify-center items-center text-center w-full" data-title="01. Opening">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surfaceCard border border-white/10 font-mono text-[11px] uppercase tracking-[0.22em] text-amberTungsten mb-6">
+        <span class="w-2 h-2 rounded-full bg-amberTungsten animate-pulse"></span>
+        <span>Feature Film Pitch • Kannada Comedy-Thriller</span>
+      </div>
+
+      <h1 class="font-serif text-6xl sm:text-8xl md:text-9xl font-bold tracking-tight text-creamPaper leading-none">
+        SANDWICH
+      </h1>
+
+      <p class="mt-4 font-mono text-xs sm:text-sm uppercase tracking-[0.28em] text-mutedStone">
+        One Apartment • Six People • Seven Hours
+      </p>
+
+      <div class="mt-10 sm:mt-12 max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-surfaceCard/85 border border-white/10 text-left shadow-2xl">
+        <p class="font-serif italic text-2xl sm:text-3xl text-creamPaper leading-snug">
+          “Hi, how are you? How was your day?”
+        </p>
+        <p class="mt-4 text-sm sm:text-base text-mutedStone leading-relaxed">
+          Pretty strange, right—words from the past asking about your present. That exact strange phenomenon is what I want to put up on screen: an idea, once written, planned, and created, carried into the future holding a <span class="text-creamPaper font-medium">timeless essence</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: TABLE OF CONTENTS ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="02. Index">
+      <div class="max-w-4xl mx-auto w-full space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">02 // Walk With Me</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-creamPaper mt-1">
+            How do you want to read this?
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-mutedStone leading-relaxed">
+            Sorry—you’re probably wondering where the logline and summary are. If you want to dig straight into the structure, jump to any section below. <span class="text-creamPaper font-medium">But if you want to have a conversation with me while you read, let’s ease things down and walk together.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <button type="button" onclick="goToSlide(2)" class="text-left p-5 rounded-2xl bg-surfaceCard hover:bg-surfaceHover border border-white/10 hover:border-amberTungsten/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between font-mono text-xs text-amberTungsten">
+              <span>SECTION 01</span>
+              <span>SLIDES 03–08 →</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-creamPaper mt-2 group-hover:text-amberTungsten transition">Meet the People</h3>
+            <p class="text-xs sm:text-sm text-mutedStone mt-1">Six characters introduce themselves directly before a single plot beat begins.</p>
+          </button>
+
+          <button type="button" onclick="goToSlide(8)" class="text-left p-5 rounded-2xl bg-surfaceCard hover:bg-surfaceHover border border-white/10 hover:border-amberTungsten/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between font-mono text-xs text-amberTungsten">
+              <span>SECTION 02</span>
+              <span>SLIDES 09–11 →</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-creamPaper mt-2 group-hover:text-amberTungsten transition">The Collision & Genre Ride</h3>
+            <p class="text-xs sm:text-sm text-mutedStone mt-1">Seven hours inside one apartment—and why you’ll feel guilty for laughing.</p>
+          </button>
+
+          <button type="button" onclick="goToSlide(11)" class="text-left p-5 rounded-2xl bg-surfaceCard hover:bg-surfaceHover border border-white/10 hover:border-amberTungsten/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between font-mono text-xs text-amberTungsten">
+              <span>SECTION 03</span>
+              <span>SLIDES 12–14 →</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-creamPaper mt-2 group-hover:text-amberTungsten transition">Shoot Status & Complete Budget</h3>
+            <p class="text-xs sm:text-sm text-mutedStone mt-1">50% shot at ₹11.5L, ₹10L remaining shoot ask, plus ₹15.9L Post & Operations.</p>
+          </button>
+
+          <button type="button" onclick="goToSlide(14)" class="text-left p-5 rounded-2xl bg-surfaceCard hover:bg-surfaceHover border border-white/10 hover:border-amberTungsten/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between font-mono text-xs text-amberTungsten">
+              <span>SECTION 04</span>
+              <span>SLIDES 15–17 →</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-creamPaper mt-2 group-hover:text-amberTungsten transition">Showreel, Team & Director's Note</h3>
+            <p class="text-xs sm:text-sm text-mutedStone mt-1">Watch the rough cut teaser, meet the makers, and let’s talk about the process.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: PRAKYATH ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="03. Prakyath">
+      <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
+        <div class="col-span-7 space-y-3 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
+            <span>CHARACTER 01</span>
+            <span>//</span>
+            <span>THE OPPORTUNIST</span>
+          </div>
+
+          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+            “Meet my characters. Here is <span class="underline decoration-amberTungsten/50 underline-offset-4">Prakyath</span>.”
+          </p>
+
+          <h2 class="font-serif text-3xl sm:text-6xl font-bold text-creamPaper tracking-tight">
+            PRAKYATH
+          </h2>
+
+          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+            <p>
+              “See an open door? I’m walking through it. Doesn’t matter whose name is on the lease—if it’s unlocked, it was meant for me. Yeah, I’ve got a real dream tucked away somewhere behind the daily grind, and a name in my chest I don’t say out loud. Keeps things simple. While my hands stay busy grabbing whatever’s on the table, I wear a lie so well even I forget it’s stitched on. Years of practice. Nothing ever really sticks to me—until someone finally reaches for the one thing I refuse to let go of.”
+            </p>
+          </blockquote>
+
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+            “Yeah, he speaks in deep layers—but this guy is a mirror to me and you.”
+          </p>
+        </div>
+
+        <div class="col-span-5">
+          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <img data-char="prakyath" alt="Prakyath" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
+            <div class="vf-fallback text-center p-4 space-y-1">
+              <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 01</span>
+              <span class="font-mono text-xs text-mutedStone block">images/prakyath.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: SHILPA ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="04. Shilpa">
+      <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
+        <div class="col-span-7 space-y-3 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
+            <span>CHARACTER 02</span>
+            <span>//</span>
+            <span>THE CROSSROADS</span>
+          </div>
+
+          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+            “Now that you’ve met Prakyath, here is the girl with him in his house. Not just any girl—a mysterious woman. She has something to say, though I don’t know what’s keeping her from saying it. Maybe her tears. Let me introduce you to <span class="underline decoration-amberTungsten/50 underline-offset-4">Shilpa</span>.”
+          </p>
+
+          <h2 class="font-serif text-3xl sm:text-6xl font-bold text-creamPaper tracking-tight">
+            SHILPA
+          </h2>
+
+          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+            <p>
+              “You ever stand at a crossroads that keeps sprouting new lanes every time you blink? That’s my life. One road pulls me toward the things I actually want to swallow whole; the other leads straight back to the ‘good girl’ everyone already drew up for me. Every night I erase one path, and every morning I sketch it right back in. Look—I’m young enough to feel like the whole street is watching my every move, and old enough to know they actually are.”
+            </p>
+          </blockquote>
+        </div>
+
+        <div class="col-span-5">
+          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <img data-char="shilpa" alt="Shilpa" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
+            <div class="vf-fallback text-center p-4 space-y-1">
+              <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 02</span>
+              <span class="font-mono text-xs text-mutedStone block">images/shilpa.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: MANJA ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="05. Manja">
+      <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
+        <div class="col-span-7 space-y-3 sm:space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
+            <span>CHARACTER 03</span>
+            <span>//</span>
+            <span>THE OBLIVIOUS BOSS</span>
+          </div>
+
+          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+            “For now, let’s give her some space while I introduce you to the fun, festive ones. Every time you see these guys, your heart spreads out with laughter. Their real layers open up with each peg of alcohol that goes inside. Here is <span class="underline decoration-amberTungsten/50 underline-offset-4">Manja</span>. <span class="not-italic font-sans font-semibold text-creamPaper">Hey Manja, nodappa elli—ninna nodokey bandidaarey!</span>”
+          </p>
+
+          <h2 class="font-serif text-3xl sm:text-6xl font-bold text-creamPaper tracking-tight">
+            MANJA
+          </h2>
+
+          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+            <p>
+              “Hello. I’m the boss of everyone at the office, and the student of everyone after it. At the desk, I sign the approvals; in the room, I’m the guy the group has to explain things to twice. Under every grand sentence I speak sits a hunger nobody can see—and when the whole group laughs, I know it’s because I’ve got them completely fooled.”
+            </p>
+          </blockquote>
+
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+            “Imagine a baby is just born, the doctor slips, and while catching him, bumps the baby’s head. Well, that baby is Manja—permanently in confusion.”
+          </p>
+        </div>
+
+        <div class="col-span-5">
+          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <img data-char="manja" alt="Manja" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
+            <div class="vf-fallback text-center p-4 space-y-1">
+              <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 03</span>
+              <span class="font-mono text-xs text-mutedStone block">images/manja.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: KARTHIK ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="06. Karthik">
+      <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
+        <div class="col-span-7 space-y-3 sm:space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimsonAlert/15 border border-crimsonAlert/40 font-mono text-[10px] sm:text-xs text-crimsonAlert">
+            <span>CHARACTER 04</span>
+            <span>//</span>
+            <span>THE TICKING FUSE</span>
+          </div>
+
+          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+            “Now let’s meet his roommate, <span class="underline decoration-amberTungsten/50 underline-offset-4">Karthik</span>. I don’t want to talk too much about him—honestly, I’m a bit afraid, because he’s got a history.”
+          </p>
+
+          <h2 class="font-serif text-3xl sm:text-6xl font-bold text-creamPaper tracking-tight">
+            KARTHIK
+          </h2>
+
+          <blockquote class="border-l-2 border-crimsonAlert pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+            <p>
+              “I walk like I’ve got nowhere to be and nobody to answer to. Clean collar, easy walk, and a short fuse behind my eyes. That fuse runs in the family—along with the ones who spent time behind bars and taught me how to finish things when it burns out. <span class="text-crimsonAlert font-semibold">That’s enough knowing me. Step back.</span>”
+            </p>
+          </blockquote>
+
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+            “I’m sorry—let’s walk past quickly. Like I told you, he has a past. Don’t mind his words; he’s genuinely trying to be a good man. Tonight, though, I’m worried. I just hope he doesn’t become his old self.”
+          </p>
+        </div>
+
+        <div class="col-span-5">
+          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-crimsonAlert/50 shadow-2xl relative flex items-center justify-center">
+            <img data-char="karthik" alt="Karthik" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
+            <div class="vf-fallback text-center p-4 space-y-1">
+              <span class="font-mono text-[10px] text-crimsonAlert block">CAUTION • FRAME 04</span>
+              <span class="font-mono text-xs text-mutedStone block">images/karthik.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: MAHESH ANNA ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="07. Mahesh Anna">
+      <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
+        <div class="col-span-7 space-y-3 sm:space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
+            <span>CHARACTER 05</span>
+            <span>//</span>
+            <span>THE CINEMATIC ANCHOR</span>
+          </div>
+
+          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+            “Look who’s here—<span class="underline decoration-amberTungsten/50 underline-offset-4">Mahesh bro</span>. You need to know this guy. He’s creative, genuinely kind, and the eldest among them all. Better you get to know him directly.”
+          </p>
+
+          <h2 class="font-serif text-3xl sm:text-6xl font-bold text-creamPaper tracking-tight">
+            MAHESH ANNA
+          </h2>
+
+          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+            <p>
+              “Hi. I wear my formals like a joke—ironed collar, creased trousers, and sitting right on top of them, a head of curls that’s never taken a single instruction. I’m a graphic designer, so I composed my house the exact same way I compose a poster: every wall and corner framed like a camera might walk through the front door. Step inside, and you can’t honestly tell me you aren’t in a film. The boys have never once called me ‘sir.’ To them, I’m just Anna. Nice meeting you—life is meaningless, don’t lose yourself trying to add meaning to it.”
+            </p>
+          </blockquote>
+
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+            “That’s enough philosophy—another word for Dharma is Mahesh Anna.”
+          </p>
+        </div>
+
+        <div class="col-span-5">
+          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <img data-char="mahesh" alt="Mahesh Anna" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
+            <div class="vf-fallback text-center p-4 space-y-1">
+              <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 05</span>
+              <span class="font-mono text-xs text-mutedStone block">images/mahesh.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: SRIDHAR ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="08. Sridhar">
+      <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
+        <div class="col-span-7 space-y-3 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
+            <span>CHARACTER 06</span>
+            <span>//</span>
+            <span>THE GENEROUS TEASER</span>
+          </div>
+
+          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+            “And here is my last character, <span class="underline decoration-amberTungsten/50 underline-offset-4">Sridhar</span>—a village guy who came to the city to feed his stomach and his loved ones back home. A hard-working fellow, slowly learning city life and how cash dictates human value.”
+          </p>
+
+          <h2 class="font-serif text-3xl sm:text-6xl font-bold text-creamPaper tracking-tight">
+            SRIDHAR
+          </h2>
+
+          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+            <p>
+              “I’m always the one who laughs first and pulling everyone’s leg in the group. I’ll roast you right over chai, and before you can even reach for your wallet, I’ve already paid the bill. Back in my village, we didn’t have much—now that I earn a little in the city, I tease my friends all day just to hide how much I actually care about them.”
+            </p>
+          </blockquote>
+        </div>
+
+        <div class="col-span-5">
+          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <img data-char="sridhar" alt="Sridhar" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
+            <div class="vf-fallback text-center p-4 space-y-1">
+              <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 06</span>
+              <span class="font-mono text-xs text-mutedStone block">images/sridhar.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: THE COLLISION ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="09. The Collision">
+      <div class="space-y-6 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">09 // The Pressure Cooker</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-creamPaper mt-1">Well, these are my characters.</h2>
+          </div>
+          <span class="font-mono text-xs text-mutedStone">5:00 PM — 12:00 AM</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-crimsonAlert/40">
+            <span class="font-mono text-[11px] text-crimsonAlert block mb-1">01 // KARTHIK</span>
+            <p class="text-creamPaper/90">A short-tempered man with a past he can't wash off.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+            <span class="font-mono text-[11px] text-amberTungsten block mb-1">02 // SRIDHAR</span>
+            <p class="text-creamPaper/90">A generous joker who roasts everyone and pays for it all.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+            <span class="font-mono text-[11px] text-amberTungsten block mb-1">03 // MAHESH ANNA</span>
+            <p class="text-creamPaper/90">A designer whose home looks like a film set.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+            <span class="font-mono text-[11px] text-amberTungsten block mb-1">04 // MANJA</span>
+            <p class="text-creamPaper/90">A manager who is the boss of everyone except the people in this room.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+            <span class="font-mono text-[11px] text-amberTungsten block mb-1">05 // PRAKYATH</span>
+            <p class="text-creamPaper/90">A charmer who owns a lie like a truth.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+            <span class="font-mono text-[11px] text-amberTungsten block mb-1">06 // SHILPA</span>
+            <p class="text-creamPaper/90">A girl caught between who she wants to be and who she's allowed to be.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surfaceCard border border-amberTungsten/40 text-center space-y-2">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-amberTungsten">
+            One apartment. Six people. One night that nobody will remember the same way.
+          </h3>
+          <p class="text-sm sm:text-base text-creamPaper/95">
+            By morning, the walls will have heard everything. <span class="font-semibold">You'll laugh, you'll cry, you'll clap, and you'll walk out with a hangover that no night's sleep can fix.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: THE SPINE & LOGLINE ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="10. Logline">
+      <div class="max-w-4xl mx-auto w-full space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">10 // The Spine & The Hook</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-creamPaper mt-2 leading-tight">
+            Does the situation run the characters, or do the characters run the situation?
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-mutedStone leading-relaxed">
+            As a writer, that was my only question. To find out, I locked them inside one immense night—from <span class="text-creamPaper font-medium">5 PM to 12 AM</span>—where their real shades come out, their actions get repaid, and their questions get answered. Not just their questions, but yours too. And if you’re wondering whether you even walked in with a question—stay with <span class="text-amberTungsten font-medium">Prakyath and Shilpa</span> for a while. <em class="text-creamPaper">A universal question will find you.</em>
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl bg-surfaceCard border border-amberTungsten/50 shadow-2xl space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs text-amberTungsten">
+            <span>OFFICIAL LOGLINE</span>
+            <span>RUNTIME: ~125 MIN</span>
+          </div>
+          <p class="font-serif text-2xl sm:text-3xl text-creamPaper leading-snug">
+            When Prakyath sneaks a mysterious woman into his apartment promising his roommates are out for the night, their unexpected return turns a simple cover-up into a seven-hour pressure cooker—where his lies and truths must save them all, even as they threaten to tear everyone apart.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: GENRE & THEATRE EXPERIENCE ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="11. Genre Ride">
+      <div class="space-y-5 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">11 // Genre & Theatre Experience</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-creamPaper mt-1">What you’re actually buying a ticket for.</h2>
+          </div>
+          <span class="font-mono text-xs text-mutedStone">ROMANCE • COMEDY • THRILLER • SUSPENSE</span>
+        </div>
+
+        <div class="relative w-full rounded-2xl overflow-hidden border border-amberTungsten/40 bg-surfaceCard p-6 sm:p-10 shadow-2xl">
+          <img data-char="genre" alt="Sandwich Genre Backdrop" class="hidden absolute inset-0 w-full h-full object-cover object-center z-0 opacity-45" />
+          <div class="absolute inset-0 z-0 bg-gradient-to-r from-obsidian/95 via-obsidian/85 to-obsidian/65"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4 text-sm sm:text-lg leading-relaxed">
+              <p class="font-serif italic text-xl sm:text-3xl text-amberTungsten">
+                “Now that you’ve walked through our characters and read the logline, let me tell you what you’re actually buying a ticket for.”
+              </p>
+              <p class="text-creamPaper/95">
+                From the opening frame up to the pre-climax, you’ll sit there with a <span class="text-amberTungsten font-semibold">smile on your face</span>—because the uppermost layer of <em>Sandwich</em> is pure comedy. Yet while you’re surfing that laugh, you’ll slowly find yourself leaning to the <span class="text-creamPaper font-semibold">edge of your seat</span>, asking <em class="text-amberTungsten">“What next?”</em> as the thriller quietly begins to scratch at your bones.
+              </p>
+              <p class="text-creamPaper/95">
+                Then comes a reveal that makes you feel <span class="text-crimsonAlert font-semibold">guilty for ever having laughed in the first place</span>. From that moment on, all you can do is hold your breath and pray your favorite characters make it out of the mayhem intact.
+              </p>
+
+              <div class="pt-4 border-t border-white/15 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider">
+                <span class="text-amberTungsten font-bold">01. Smile (Comedy)</span>
+                <span class="text-white/30">→</span>
+                <span class="text-creamPaper font-bold">02. Edge of Seat (Thriller)</span>
+                <span class="text-white/30">→</span>
+                <span class="text-crimsonAlert font-bold">03. The Guilt (Reveal)</span>
+                <span class="text-white/30">→</span>
+                <span class="text-amberTungsten font-bold">04. Hope (Mayhem)</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 lg:border-l lg:border-white/10 lg:pl-8 flex flex-col justify-center space-y-2 sm:space-y-3 select-none">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                <span class="font-serif italic text-3xl sm:text-4xl font-bold text-amberTungsten tracking-wide">Romance</span>
+                <span class="text-2xl sm:text-3xl">❤️‍🔥</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                <span class="font-serif italic text-3xl sm:text-4xl font-bold text-creamPaper tracking-wide">Comedy</span>
+                <span class="text-2xl sm:text-3xl">😂</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                <span class="font-serif italic text-3xl sm:text-4xl font-bold text-amberTungsten tracking-wide">Thriller</span>
+                <span class="text-2xl sm:text-3xl">⚡</span>
+              </div>
+              <div class="flex items-center justify-between pt-0.5">
+                <span class="font-serif italic text-3xl sm:text-4xl font-bold text-crimsonAlert tracking-wide">Suspense</span>
+                <span class="text-2xl sm:text-3xl">🫣</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: WHERE WE STAND & FINISHING ASK ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="12. Shoot Status">
+      <div class="space-y-5 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">12 // Shoot Status & Finishing Ask</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-creamPaper mt-1">Half the film is already in the hard drive.</h2>
+          </div>
+          <span class="font-mono text-xs text-amberTungsten">50% PRINCIPAL PHOTOGRAPHY WRAPPED</span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-mono text-xs">
+            <span>SHOT & LOCKED: <strong class="text-amberTungsten">₹11.5 LAKHS (50%)</strong></span>
+            <span>REMAINING SHOOT ASK: <strong class="text-creamPaper">₹10 LAKHS (50%)</strong></span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-obsidian overflow-hidden flex font-mono text-[9px] font-bold border border-white/10">
+            <div class="w-1/2 h-full bg-amberTungsten text-obsidian flex items-center justify-center tracking-wider">50% IN HARD DRIVE</div>
+            <div class="w-1/2 h-full text-mutedStone flex items-center justify-center tracking-wider">50% TO WRAP</div>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-mutedStone leading-relaxed">
+          Most pitches ask you to bet on a script and a promise. With <em>Sandwich</em>, you aren’t funding a dream from scratch—you’re stepping onto a moving train. We have already shot <span class="text-amberTungsten font-medium">50% of the film at ₹11.5 Lakhs</span>, proving the performances, the look, and the tone on camera. All we need from you is <span class="text-creamPaper font-medium">₹10 Lakhs</span> to wrap the remaining half of principal photography.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 space-y-1.5">
+            <span class="font-mono text-[11px] text-amberTungsten uppercase">01 // The Core Drama</span>
+            <h4 class="font-serif text-xl font-bold text-creamPaper">Prakyath & Shilpa</h4>
+            <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">The intimate, high-stakes sequences between our two leads that carry the emotional weight and pre-climax shift.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 space-y-1.5">
+            <span class="font-mono text-[11px] text-amberTungsten uppercase">02 // Ensemble & Set-Ups</span>
+            <h4 class="font-serif text-xl font-bold text-creamPaper">Leads & The Boys</h4>
+            <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">Key character introductions and group dynamics that launch the comedy before the apartment doors lock.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 space-y-1.5">
+            <span class="font-mono text-[11px] text-amberTungsten uppercase">03 // Musical Sequences</span>
+            <h4 class="font-serif text-xl font-bold text-creamPaper">Two Songs Shoot</h4>
+            <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">Complete commercial and narrative musical sequences to drive pre-release buzz and audio value.</p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-surfaceCard/80 border border-amberTungsten/30">
+          <span class="font-mono text-xs text-mutedStone">Next Up: Review the Complete Production Budget Breakdown</span>
+          <button type="button" onclick="goToSlide(12)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amberTungsten hover:bg-amberTungsten/90 text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+            <span>View Production Budget Sheets →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: PRODUCTION BUDGET SHEETS (PDF & EXCEL) ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="13. Production Budget">
+      <div class="max-w-4xl mx-auto w-full space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">13 // Production Financials</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-creamPaper mt-1">Production Budget & Line-Item Sheets</h2>
+          <p class="mt-2 text-sm sm:text-base text-mutedStone leading-relaxed">
+            Full transparency on every rupee already spent on our first 50% (₹11.5 Lakhs) and the exact schedule-wise allocation for the remaining ₹10 Lakhs shoot.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-surfaceCard border border-white/10 hover:border-amberTungsten/40 transition flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded bg-crimsonAlert/15 text-crimsonAlert font-mono text-[11px]">PDF DOCUMENT</span>
+              <h3 class="font-serif text-2xl font-bold text-creamPaper">Summary Production Budget</h3>
+              <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">
+                Clean top-sheet overview covering Phase 1 (Completed) vs. Phase 2 (Remaining 50% Shoot) across Cast, Crew, Equipment, Location, and Art.
+              </p>
+            </div>
+            <a href="docs/sandwich_budget.pdf" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-amberTungsten/40 text-amberTungsten font-mono text-xs font-semibold uppercase tracking-wider transition">
+              <span>Open Budget PDF ↗</span>
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-surfaceCard border border-white/10 hover:border-amberTungsten/40 transition flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded bg-amberTungsten/15 text-amberTungsten font-mono text-[11px]">EXCEL WORKBOOK (.XLSX)</span>
+              <h3 class="font-serif text-2xl font-bold text-creamPaper">Detailed Line-Item Sheet</h3>
+              <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">
+                Day-by-day call-sheet costings, vendor quotes, unit logistics, and contingency breakdown for producer & executive producer audit.
+              </p>
+            </div>
+            <a href="docs/sandwich_budget.xlsx" download class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-amberTungsten/40 text-amberTungsten font-mono text-xs font-semibold uppercase tracking-wider transition">
+              <span>Download Excel Sheet ↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: POST-PRODUCTION & OPERATIONS BUDGET ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="14. Post & Operations">
+      <div class="max-w-4xl mx-auto w-full space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">14 // Finishing & Operations</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-creamPaper mt-1">Post-Production & Operations</h2>
+          </div>
+          <span class="font-mono text-xs text-mutedStone">PICTURE WRAP TO FIRST COPY</span>
+        </div>
+
+        <div class="rounded-2xl bg-surfaceCard border border-white/10 overflow-hidden">
+          <div class="divide-y divide-white/10 text-sm">
+            <div class="px-5 py-3 flex items-center justify-between">
+              <span class="text-creamPaper">Songs & Background Music</span>
+              <span class="font-mono text-amberTungsten font-semibold">₹6,00,000</span>
+            </div>
+            <div class="px-5 py-3 flex items-center justify-between">
+              <span class="text-creamPaper">Sound Design & Dubbing</span>
+              <span class="font-mono text-amberTungsten font-semibold">₹2,00,000</span>
+            </div>
+            <div class="px-5 py-3 flex items-center justify-between">
+              <span class="text-creamPaper">Editing & VFX</span>
+              <span class="font-mono text-amberTungsten font-semibold">₹2,00,000</span>
+            </div>
+            <div class="px-5 py-3 flex items-center justify-between">
+              <span class="text-creamPaper">DI Coloring</span>
+              <span class="font-mono text-amberTungsten font-semibold">₹1,20,000</span>
+            </div>
+            <div class="px-5 py-3 flex items-center justify-between">
+              <span class="text-creamPaper">Theatre Upload & Censor</span>
+              <span class="font-mono text-amberTungsten font-semibold">₹1,20,000</span>
+            </div>
+            <div class="px-5 py-3 flex items-center justify-between">
+              <span class="text-creamPaper">Recovery Hard Disks</span>
+              <span class="font-mono text-amberTungsten font-semibold">₹50,000</span>
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-between bg-surfaceHover/60">
+              <div>
+                <span class="font-mono text-[10px] text-amberTungsten uppercase block">Additional Operations</span>
+                <span class="text-creamPaper">EP, Manager, Accounts, Artist Workshop & Singers</span>
+              </div>
+              <span class="font-mono text-amberTungsten font-semibold shrink-0 ml-4">₹3,00,000</span>
+            </div>
+          </div>
+
+          <div class="px-5 py-4 bg-obsidian/80 border-t border-amberTungsten/40 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-center justify-between sm:justify-start sm:gap-3">
+              <span class="font-mono text-xs text-mutedStone uppercase">Post & Operations Total:</span>
+              <span class="font-mono text-base font-bold text-amberTungsten">₹15.90 Lakhs</span>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end sm:gap-3">
+              <span class="font-mono text-xs text-mutedStone uppercase">Complete First-Copy Grand Total:</span>
+              <span class="font-mono text-base font-bold text-creamPaper">₹37.40 Lakhs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: SHOWREEL TEASER & INSTAGRAM ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="15. Showreel">
+      <div class="max-w-4xl mx-auto w-full space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">15 // Footage From The Hard Drive</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-creamPaper mt-1">Don't just take my word for it. Watch the room.</h2>
+          </div>
+          <span class="font-mono text-xs text-mutedStone">50% SHOOT TEASER</span>
+        </div>
+
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl flex items-center justify-center">
+          <iframe id="youtubePlayer" class="hidden w-full h-full" src="" title="SANDWICH Showreel Teaser" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+          <div id="youtubePlaceholder" class="text-center p-6 sm:p-10 space-y-3 max-w-lg">
+            <div class="w-14 h-14 rounded-full bg-amberTungsten/15 border border-amberTungsten/40 text-amberTungsten flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-creamPaper">SANDWICH — 50% Shoot Showreel</h3>
+            <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">
+              Ready for your Unlisted YouTube URL. Paste your YouTube link anytime to embed the rough-cut teaser right inside this widescreen frame.
+            </p>
+            <span class="inline-block font-mono text-[11px] text-amberTungsten">ASPECT RATIO: 1.85:1 / 16:9</span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-surfaceCard border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-amberTungsten">Behind The Scenes & Updates</span>
+            <h4 class="font-serif text-xl font-bold text-creamPaper">Official Film Instagram Page</h4>
+          </div>
+          <a href="https://www.instagram.com/kodi_films/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-amberTungsten/40 text-amberTungsten font-mono text-xs font-semibold transition">
+            <span>@kodi_films ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: THE TEAM MAKING SANDWICH ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="16. The Team">
+      <div class="max-w-4xl mx-auto w-full space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">16 // The Makers</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-creamPaper mt-1">The Team Making Sandwich</h2>
+          <p class="mt-2 text-sm sm:text-base text-mutedStone">
+            The core creative heads who brought the first 50% to life and are locked in to take the film across the finish line.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-surfaceCard border border-amberTungsten/30 flex items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] text-amberTungsten uppercase">Direction & Editing</span>
+              <h3 class="font-serif text-2xl font-bold text-creamPaper mt-0.5">Kaushik Kodi</h3>
+            </div>
+            <a href="https://www.instagram.com/kaushik_k_d/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-white/10 font-mono text-[11px] text-amberTungsten transition">
+              @kaushik_k_d ↗
+            </a>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surfaceCard border border-white/10 flex items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] text-amberTungsten uppercase">Writing Team</span>
+              <h3 class="font-serif text-2xl font-bold text-creamPaper mt-0.5">Kaushik Kodi & Harshith K</h3>
+            </div>
+            <a href="https://www.instagram.com/harshit.k_nayak/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-white/10 font-mono text-[11px] text-amberTungsten transition">
+              @harshit.k_nayak ↗
+            </a>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surfaceCard border border-white/10 flex items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] text-amberTungsten uppercase">Music Director</span>
+              <h3 class="font-serif text-2xl font-bold text-creamPaper mt-0.5">Arjun Ram</h3>
+            </div>
+            <a href="https://www.instagram.com/arjunaramu/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-white/10 font-mono text-[11px] text-amberTungsten transition">
+              @arjunaramu ↗
+            </a>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surfaceCard border border-white/10 flex items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] text-amberTungsten uppercase">DI Colorist</span>
+              <h3 class="font-serif text-2xl font-bold text-creamPaper mt-0.5">Guruprasad</h3>
+            </div>
+            <a href="https://www.instagram.com/gendalistudios/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-white/10 font-mono text-[11px] text-amberTungsten transition">
+              @gendalistudios ↗
+            </a>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surfaceCard border border-white/10 flex items-center justify-between gap-4 sm:col-span-2">
+            <div>
+              <span class="font-mono text-[11px] text-amberTungsten uppercase">Cinematographer</span>
+              <h3 class="font-serif text-2xl font-bold text-creamPaper mt-0.5">Pavan Kumar</h3>
+            </div>
+            <a href="https://www.instagram.com/pavankumar_kfi/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surfaceHover hover:bg-amberTungsten hover:text-obsidian border border-white/10 font-mono text-[11px] text-amberTungsten transition">
+              @pavankumar_kfi ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: DIRECTOR'S CLOSING NOTE ==================== -->
+    <section class="slide flex-col justify-center w-full" data-title="17. Closing Note">
+      <div class="max-w-3xl mx-auto w-full space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">17 // Director's Note</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-creamPaper mt-1">Let’s finish the remaining 50% together.</h2>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl bg-surfaceCard border border-amberTungsten/40 space-y-4 shadow-2xl">
+          <p class="font-serif italic text-2xl sm:text-3xl text-creamPaper leading-snug">
+            “Thank you for walking through this room with me.”
+          </p>
+          <p class="text-sm sm:text-base text-mutedStone leading-relaxed">
+            Half of <em class="text-creamPaper">Sandwich</em> is already alive on our hard drives—the performances, the apartment’s warmth, and the comedic tension are proven. With ₹10 Lakhs to wrap the remaining shoot and ₹15.90 Lakhs to take us through post-production to first copy, we are ready to step straight back onto the floor.
+          </p>
+          <p class="text-sm sm:text-base text-creamPaper font-medium">
+            If this world spoke to you, let’s sit down over coffee and talk about the process.
+          </p>
+
+          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-serif text-2xl font-bold text-amberTungsten">Kaushik Kodi</p>
+              <p class="font-mono text-xs text-mutedStone">Writer • Director • Editor</p>
+            </div>
+            <div class="font-mono text-xs text-creamPaper space-y-1 sm:text-right">
+              <p>PHONE / WHATSAPP: <a href="tel:+917829804767" class="text-amberTungsten hover:underline">+91 78298 04767</a></p>
+              <p>EMAIL: <a href="mailto:kaushikkodi93@gmail.com" class="text-amberTungsten hover:underline">kaushikkodi93@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Cinema Navigation Controls -->
+  <footer class="sticky bottom-0 z-50 w-full border-t border-white/10 bg-obsidian px-4 sm:px-8 py-3.5 flex items-center justify-between">
+    <button id="prevBtn" type="button" onclick="prevSlide()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surfaceCard hover:bg-surfaceHover border border-white/15 text-xs sm:text-sm font-mono text-creamPaper disabled:opacity-30 transition cursor-pointer">
+      ← PREV
+    </button>
+
+    <div class="hidden sm:flex items-center gap-3 flex-1 max-w-md mx-6">
+      <div class="w-full h-1.5 rounded-full bg-surfaceCard overflow-hidden">
+        <div id="progressBar" class="h-full bg-amberTungsten transition-all duration-300" style="width: 5.88%;"></div>
+      </div>
+    </div>
+
+    <button id="nextBtn" type="button" onclick="nextSlide()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amberTungsten hover:bg-amberTungsten/90 text-obsidian text-xs sm:text-sm font-mono font-bold shadow-lg transition cursor-pointer">
+      NEXT →
+    </button>
+  </footer>
+
+  <script>
+    const SHOWREEL_YOUTUBE_URL = "https://www.youtube.com/watch?v=_CR5CkgBVB8";
+    let currentSlide = 0;
+
+    function renderSlides() {
+      const slides = document.querySelectorAll('.slide');
+      const total = slides.length;
+      if (!total) return;
+
+      for (let i = 0; i < total; i++) {
+        if (i === currentSlide) {
+          slides[i].classList.add('active');
+        } else {
+          slides[i].classList.remove('active');
+        }
+      }
+
+      const counter = document.getElementById('slideCounter');
+      if (counter) {
+        counter.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      }
+
+      const bar = document.getElementById('progressBar');
+      if (bar) {
+        bar.style.width = (((currentSlide + 1) / total) * 100) + '%';
+      }
+
+      const prevBtn = document.getElementById('prevBtn');
+      const topPrevBtn = document.getElementById('topPrevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (prevBtn) prevBtn.disabled = currentSlide === 0;
+      if (topPrevBtn) topPrevBtn.disabled = currentSlide === 0;
+      if (nextBtn) nextBtn.textContent = currentSlide === total - 1 ? 'RESTART ↺' : 'NEXT →';
+
+      window.scrollTo(0, 0);
+    }
+
+    function nextSlide() {
+      const total = document.querySelectorAll('.slide').length;
+      if (!total) return;
+      currentSlide = currentSlide < total - 1 ? currentSlide + 1 : 0;
+      renderSlides();
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlides();
+      }
+    }
+
+    function goToSlide(index) {
+      const total = document.querySelectorAll('.slide').length;
+      if (index >= 0 && index < total) {
+        currentSlide = index;
+        renderSlides();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (document.activeElement && ['BUTTON', 'A', 'INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (e) {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    function initCharacterImages() {
+      const charImages = document.querySelectorAll('img[data-char]');
+      charImages.forEach(function (img) {
+        const name = img.getAttribute('data-char');
+        const fallback = img.parentElement.querySelector('.vf-fallback');
+        const candidates = [
+          'images/' + name + '.png.png',
+          'images/' + name + '.png.jpg',
+          'images/' + name + '.jpg',
+          'images/' + name + '.png',
+          'images/' + name + '.jpeg',
+          'images/' + name + '.webp'
+        ];
+        let attempt = 0;
+        function tryNext() {
+          if (attempt >= candidates.length) return;
+          img.src = candidates[attempt];
+          attempt++;
+        }
+        img.onload = function () {
+          img.classList.remove('hidden');
+          if (fallback) fallback.classList.add('hidden');
+        };
+        img.onerror = tryNext;
+        tryNext();
+      });
+    }
+
+    function initYouTubeShowreel() {
+      if (!SHOWREEL_YOUTUBE_URL || !SHOWREEL_YOUTUBE_URL.trim()) return;
+      let videoId = '';
+      try {
+        const url = new URL(SHOWREEL_YOUTUBE_URL.trim());
+        if (url.hostname.includes('youtu.be')) {
+          videoId = url.pathname.slice(1);
+        } else if (url.searchParams.get('v')) {
+          videoId = url.searchParams.get('v');
+        } else if (url.pathname.includes('/embed/')) {
+          videoId = url.pathname.split('/embed/')[1];
+        }
+      } catch (e) {
+        videoId = SHOWREEL_YOUTUBE_URL.trim();
+      }
+
+      if (videoId) {
+        const player = document.getElementById('youtubePlayer');
+        const placeholder = document.getElementById('youtubePlaceholder');
+        if (player && placeholder) {
+          player.src = 'https://www.youtube.com/embed/' + videoId + '?rel=0&modestbranding=1';
+          player.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        }
+      }
+    }
+
+    renderSlides();
+    initCharacterImages();
+    initYouTubeShowreel();
+  </script>
+</body>
+</html>
