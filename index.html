@@ -58,11 +58,43 @@
     .cinema-vignette {
       background: radial-gradient(circle at center, rgba(13, 13, 15, 0) 55%, rgba(0, 0, 0, 0.72) 100%);
     }
+    .tungsten-glow {
+      background: radial-gradient(ellipse at 50% 15%, rgba(212, 155, 53, 0.16) 0%, rgba(200, 75, 49, 0.05) 38%, rgba(13, 13, 15, 0) 72%);
+    }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 155, 53, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 155, 53, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .viewfinder-frame::before,
+    .viewfinder-frame::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(212, 155, 53, 0.75);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .viewfinder-frame::before {
+      top: 10px;
+      left: 10px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+    }
+    .viewfinder-frame::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
+    }
   </style>
 </head>
 <body class="bg-obsidian text-creamPaper min-h-screen flex flex-col justify-between relative selection:bg-amberTungsten selection:text-obsidian">
 
-  <!-- Ambient Vignette -->
+  <!-- Ambient Vignette & Tungsten Light -->
+  <div class="tungsten-glow fixed inset-0 pointer-events-none z-0"></div>
   <div class="cinema-vignette fixed inset-0 pointer-events-none z-0"></div>
 
   <!-- Top Cinema Header Chrome -->
@@ -98,25 +130,52 @@
   <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24 flex items-center justify-center">
 
     <!-- ==================== SLIDE 01: TITLE & PROVOCATION ==================== -->
-    <section class="slide active flex-col justify-center items-center text-center w-full" data-title="01. Opening">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surfaceCard border border-white/10 font-mono text-[11px] uppercase tracking-[0.22em] text-amberTungsten mb-6">
-        <span class="w-2 h-2 rounded-full bg-amberTungsten animate-pulse"></span>
+    <section class="slide active flex-col justify-center items-center text-center w-full relative" data-title="01. Opening">
+      <!-- Lightweight Cinematic Filmstrip & Widescreen Crop Mark (0 KB extra load) -->
+      <svg class="w-full max-w-2xl h-20 sm:h-24 text-amberTungsten/35 mb-3 pointer-events-none select-none" viewBox="0 0 600 84" fill="none">
+        <!-- Top & Bottom Cinema Letterbox Rules -->
+        <line x1="30" y1="14" x2="570" y2="14" stroke="currentColor" stroke-width="1"/>
+        <line x1="30" y1="70" x2="570" y2="70" stroke="currentColor" stroke-width="1"/>
+        <!-- Corner Viewfinder Crop Brackets -->
+        <path d="M30 26 V14 H46" stroke="#D49B35" stroke-opacity="0.7" stroke-width="1.5"/>
+        <path d="M570 26 V14 H554" stroke="#D49B35" stroke-opacity="0.7" stroke-width="1.5"/>
+        <path d="M30 58 V70 H46" stroke="#D49B35" stroke-opacity="0.7" stroke-width="1.5"/>
+        <path d="M570 58 V70 H554" stroke="#D49B35" stroke-opacity="0.7" stroke-width="1.5"/>
+        <!-- Center Crosshair & Cinema Metadata -->
+        <line x1="292" y1="42" x2="308" y2="42" stroke="#D49B35" stroke-opacity="0.45" stroke-width="1"/>
+        <line x1="300" y1="34" x2="300" y2="50" stroke="#D49B35" stroke-opacity="0.45" stroke-width="1"/>
+        <text x="54" y="30" fill="#D49B35" fill-opacity="0.65" font-family="monospace" font-size="9" letter-spacing="2">KODI FILMS PRESENTS</text>
+        <text x="456" y="30" fill="currentColor" font-family="monospace" font-size="9" letter-spacing="1.5">1.85:1 • 24 FPS</text>
+        <text x="54" y="61" fill="currentColor" font-family="monospace" font-size="9" letter-spacing="1.5">SCENE 01 // ONE NIGHT</text>
+        <text x="462" y="61" fill="#D49B35" fill-opacity="0.65" font-family="monospace" font-size="9" letter-spacing="1.5">3200K TUNGSTEN</text>
+      </svg>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surfaceCard border border-amberTungsten/30 font-mono text-[11px] uppercase tracking-[0.22em] text-amberTungsten mb-5 shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-crimsonAlert animate-pulse"></span>
         <span>Feature Film Pitch • Kannada Comedy-Thriller</span>
       </div>
 
-      <h1 class="font-serif text-6xl sm:text-8xl md:text-9xl font-bold tracking-tight text-creamPaper leading-none">
+      <h1 class="font-serif text-6xl sm:text-8xl md:text-9xl font-bold tracking-tight text-creamPaper leading-none drop-shadow-[0_8px_32px_rgba(212,155,53,0.18)]">
         SANDWICH
       </h1>
 
-      <p class="mt-4 font-mono text-xs sm:text-sm uppercase tracking-[0.28em] text-mutedStone">
-        One Apartment • Six People • Seven Hours
-      </p>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-4 font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-amberTungsten">
+        <span>One Apartment</span>
+        <span class="text-white/25">•</span>
+        <span>Six People</span>
+        <span class="text-white/25">•</span>
+        <span>Seven Hours</span>
+      </div>
 
-      <div class="mt-10 sm:mt-12 max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-surfaceCard/85 border border-white/10 text-left shadow-2xl">
+      <div class="mt-8 sm:mt-10 max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-surfaceCard via-surfaceCard to-obsidian border border-amberTungsten/30 text-left shadow-2xl relative overflow-hidden">
+        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-amberTungsten/80 mb-3 pb-2 border-b border-white/10">
+          <span>WRITER'S OPENING NOTE</span>
+          <span>SCENE 00 // TIMELESS ESSENCE</span>
+        </div>
         <p class="font-serif italic text-2xl sm:text-3xl text-creamPaper leading-snug">
           “Hi, how are you? How was your day?”
         </p>
-        <p class="mt-4 text-sm sm:text-base text-mutedStone leading-relaxed">
+        <p class="mt-3 text-sm sm:text-base text-mutedStone leading-relaxed">
           Pretty strange, right—words from the past asking about your present. That exact strange phenomenon is what I want to put up on screen: an idea, once written, planned, and created, carried into the future holding a <span class="text-creamPaper font-medium">timeless essence</span>.
         </p>
       </div>
@@ -178,14 +237,14 @@
     <!-- ==================== SLIDE 03: PRAKYATH ==================== -->
     <section class="slide flex-col justify-center w-full" data-title="03. Prakyath">
       <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
-        <div class="col-span-7 space-y-3 sm:space-y-5">
+        <div class="col-span-7 space-y-3 sm:space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
             <span>CHARACTER 01</span>
             <span>//</span>
             <span>THE OPPORTUNIST</span>
           </div>
 
-          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug">
             “Meet my characters. Here is <span class="underline decoration-amberTungsten/50 underline-offset-4">Prakyath</span>.”
           </p>
 
@@ -193,19 +252,35 @@
             PRAKYATH
           </h2>
 
-          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+          <blockquote class="p-3.5 sm:p-5 rounded-xl bg-surfaceCard/80 border-l-2 border-amberTungsten text-xs sm:text-base text-creamPaper/95 leading-relaxed shadow-lg">
             <p>
               “See an open door? I’m walking through it. Doesn’t matter whose name is on the lease—if it’s unlocked, it was meant for me. Yeah, I’ve got a real dream tucked away somewhere behind the daily grind, and a name in my chest I don’t say out loud. Keeps things simple. While my hands stay busy grabbing whatever’s on the table, I wear a lie so well even I forget it’s stitched on. Years of practice. Nothing ever really sticks to me—until someone finally reaches for the one thing I refuse to let go of.”
             </p>
           </blockquote>
 
-          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+          <!-- Visual Character Meter -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1 font-mono text-[10px]">
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>STREET CHARM</span><span class="text-amberTungsten">95%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-[95%]"></div></div>
+            </div>
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>HIDDEN TRUTH</span><span class="text-crimsonAlert">88%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-crimsonAlert w-[88%]"></div></div>
+            </div>
+          </div>
+
+          <p class="font-serif italic text-xs sm:text-base text-amberTungsten leading-snug">
             “Yeah, he speaks in deep layers—but this guy is a mirror to me and you.”
           </p>
         </div>
 
         <div class="col-span-5">
-          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+          <div class="viewfinder-frame aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <div class="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded bg-obsidian/75 font-mono text-[9px] text-amberTungsten">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimsonAlert animate-pulse"></span>
+              <span>CAM A • 35MM</span>
+            </div>
             <img data-char="prakyath" alt="Prakyath" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
             <div class="vf-fallback text-center p-4 space-y-1">
               <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 01</span>
@@ -219,14 +294,14 @@
     <!-- ==================== SLIDE 04: SHILPA ==================== -->
     <section class="slide flex-col justify-center w-full" data-title="04. Shilpa">
       <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
-        <div class="col-span-7 space-y-3 sm:space-y-5">
+        <div class="col-span-7 space-y-3 sm:space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
             <span>CHARACTER 02</span>
             <span>//</span>
             <span>THE CROSSROADS</span>
           </div>
 
-          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug">
             “Now that you’ve met Prakyath, here is the girl with him in his house. Not just any girl—a mysterious woman. She has something to say, though I don’t know what’s keeping her from saying it. Maybe her tears. Let me introduce you to <span class="underline decoration-amberTungsten/50 underline-offset-4">Shilpa</span>.”
           </p>
 
@@ -234,15 +309,30 @@
             SHILPA
           </h2>
 
-          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+          <blockquote class="p-3.5 sm:p-5 rounded-xl bg-surfaceCard/80 border-l-2 border-amberTungsten text-xs sm:text-base text-creamPaper/95 leading-relaxed shadow-lg">
             <p>
               “You ever stand at a crossroads that keeps sprouting new lanes every time you blink? That’s my life. One road pulls me toward the things I actually want to swallow whole; the other leads straight back to the ‘good girl’ everyone already drew up for me. Every night I erase one path, and every morning I sketch it right back in. Look—I’m young enough to feel like the whole street is watching my every move, and old enough to know they actually are.”
             </p>
           </blockquote>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1 font-mono text-[10px]">
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>MYSTERY WEIGHT</span><span class="text-amberTungsten">94%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-[94%]"></div></div>
+            </div>
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>INNER CONFLICT</span><span class="text-crimsonAlert">90%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-crimsonAlert w-[90%]"></div></div>
+            </div>
+          </div>
         </div>
 
         <div class="col-span-5">
-          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+          <div class="viewfinder-frame aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <div class="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded bg-obsidian/75 font-mono text-[9px] text-amberTungsten">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimsonAlert animate-pulse"></span>
+              <span>CAM A • 50MM</span>
+            </div>
             <img data-char="shilpa" alt="Shilpa" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
             <div class="vf-fallback text-center p-4 space-y-1">
               <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 02</span>
@@ -263,7 +353,7 @@
             <span>THE OBLIVIOUS BOSS</span>
           </div>
 
-          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug">
             “For now, let’s give her some space while I introduce you to the fun, festive ones. Every time you see these guys, your heart spreads out with laughter. Their real layers open up with each peg of alcohol that goes inside. Here is <span class="underline decoration-amberTungsten/50 underline-offset-4">Manja</span>. <span class="not-italic font-sans font-semibold text-creamPaper">Hey Manja, nodappa elli—ninna nodokey bandidaarey!</span>”
           </p>
 
@@ -271,19 +361,34 @@
             MANJA
           </h2>
 
-          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+          <blockquote class="p-3.5 sm:p-5 rounded-xl bg-surfaceCard/80 border-l-2 border-amberTungsten text-xs sm:text-base text-creamPaper/95 leading-relaxed shadow-lg">
             <p>
               “Hello. I’m the boss of everyone at the office, and the student of everyone after it. At the desk, I sign the approvals; in the room, I’m the guy the group has to explain things to twice. Under every grand sentence I speak sits a hunger nobody can see—and when the whole group laughs, I know it’s because I’ve got them completely fooled.”
             </p>
           </blockquote>
 
-          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-[10px]">
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>OFFICE AUTHORITY</span><span class="text-amberTungsten">92%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-[92%]"></div></div>
+            </div>
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>ROOM CONFUSION</span><span class="text-amberTungsten">100%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-full"></div></div>
+            </div>
+          </div>
+
+          <p class="font-serif italic text-xs sm:text-base text-amberTungsten leading-snug">
             “Imagine a baby is just born, the doctor slips, and while catching him, bumps the baby’s head. Well, that baby is Manja—permanently in confusion.”
           </p>
         </div>
 
         <div class="col-span-5">
-          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+          <div class="viewfinder-frame aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <div class="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded bg-obsidian/75 font-mono text-[9px] text-amberTungsten">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberTungsten animate-pulse"></span>
+              <span>CAM A • 35MM</span>
+            </div>
             <img data-char="manja" alt="Manja" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
             <div class="vf-fallback text-center p-4 space-y-1">
               <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 03</span>
@@ -304,7 +409,7 @@
             <span>THE TICKING FUSE</span>
           </div>
 
-          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug">
             “Now let’s meet his roommate, <span class="underline decoration-amberTungsten/50 underline-offset-4">Karthik</span>. I don’t want to talk too much about him—honestly, I’m a bit afraid, because he’s got a history.”
           </p>
 
@@ -312,19 +417,34 @@
             KARTHIK
           </h2>
 
-          <blockquote class="border-l-2 border-crimsonAlert pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+          <blockquote class="p-3.5 sm:p-5 rounded-xl bg-crimsonAlert/10 border-l-2 border-crimsonAlert text-xs sm:text-base text-creamPaper/95 leading-relaxed shadow-lg">
             <p>
               “I walk like I’ve got nowhere to be and nobody to answer to. Clean collar, easy walk, and a short fuse behind my eyes. That fuse runs in the family—along with the ones who spent time behind bars and taught me how to finish things when it burns out. <span class="text-crimsonAlert font-semibold">That’s enough knowing me. Step back.</span>”
             </p>
           </blockquote>
 
-          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-[10px]">
+            <div class="p-2 rounded-lg bg-surfaceCard border border-crimsonAlert/30">
+              <div class="flex justify-between text-mutedStone mb-1"><span>TEMPER FUSE</span><span class="text-crimsonAlert">98%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-crimsonAlert w-[98%]"></div></div>
+            </div>
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>SELF-RESTRAINT</span><span class="text-amberTungsten">52%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-[52%]"></div></div>
+            </div>
+          </div>
+
+          <p class="font-serif italic text-xs sm:text-base text-amberTungsten leading-snug">
             “I’m sorry—let’s walk past quickly. Like I told you, he has a past. Don’t mind his words; he’s genuinely trying to be a good man. Tonight, though, I’m worried. I just hope he doesn’t become his old self.”
           </p>
         </div>
 
         <div class="col-span-5">
-          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-crimsonAlert/50 shadow-2xl relative flex items-center justify-center">
+          <div class="viewfinder-frame aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-crimsonAlert/50 shadow-2xl relative flex items-center justify-center">
+            <div class="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded bg-crimsonAlert/85 font-mono text-[9px] text-creamPaper">
+              <span class="w-1.5 h-1.5 rounded-full bg-creamPaper animate-ping"></span>
+              <span>CAUTION • 50MM</span>
+            </div>
             <img data-char="karthik" alt="Karthik" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
             <div class="vf-fallback text-center p-4 space-y-1">
               <span class="font-mono text-[10px] text-crimsonAlert block">CAUTION • FRAME 04</span>
@@ -345,7 +465,7 @@
             <span>THE CINEMATIC ANCHOR</span>
           </div>
 
-          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug">
             “Look who’s here—<span class="underline decoration-amberTungsten/50 underline-offset-4">Mahesh bro</span>. You need to know this guy. He’s creative, genuinely kind, and the eldest among them all. Better you get to know him directly.”
           </p>
 
@@ -353,19 +473,34 @@
             MAHESH ANNA
           </h2>
 
-          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+          <blockquote class="p-3.5 sm:p-5 rounded-xl bg-surfaceCard/80 border-l-2 border-amberTungsten text-xs sm:text-base text-creamPaper/95 leading-relaxed shadow-lg">
             <p>
               “Hi. I wear my formals like a joke—ironed collar, creased trousers, and sitting right on top of them, a head of curls that’s never taken a single instruction. I’m a graphic designer, so I composed my house the exact same way I compose a poster: every wall and corner framed like a camera might walk through the front door. Step inside, and you can’t honestly tell me you aren’t in a film. The boys have never once called me ‘sir.’ To them, I’m just Anna. Nice meeting you—life is meaningless, don’t lose yourself trying to add meaning to it.”
             </p>
           </blockquote>
 
-          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug pt-1">
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-[10px]">
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>MORAL COMPASS</span><span class="text-amberTungsten">96%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-[96%]"></div></div>
+            </div>
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>AESTHETIC EYE</span><span class="text-amberTungsten">99%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-[99%]"></div></div>
+            </div>
+          </div>
+
+          <p class="font-serif italic text-xs sm:text-base text-amberTungsten leading-snug">
             “That’s enough philosophy—another word for Dharma is Mahesh Anna.”
           </p>
         </div>
 
         <div class="col-span-5">
-          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+          <div class="viewfinder-frame aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <div class="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded bg-obsidian/75 font-mono text-[9px] text-amberTungsten">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberTungsten"></span>
+              <span>CAM A • 28MM</span>
+            </div>
             <img data-char="mahesh" alt="Mahesh Anna" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
             <div class="vf-fallback text-center p-4 space-y-1">
               <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 05</span>
@@ -379,14 +514,14 @@
     <!-- ==================== SLIDE 08: SRIDHAR ==================== -->
     <section class="slide flex-col justify-center w-full" data-title="08. Sridhar">
       <div class="grid grid-cols-12 gap-4 sm:gap-8 items-center w-full">
-        <div class="col-span-7 space-y-3 sm:space-y-5">
+        <div class="col-span-7 space-y-3 sm:space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberTungsten/10 border border-amberTungsten/30 font-mono text-[10px] sm:text-xs text-amberTungsten">
             <span>CHARACTER 06</span>
             <span>//</span>
             <span>THE GENEROUS TEASER</span>
           </div>
 
-          <p class="font-serif italic text-base sm:text-xl text-amberTungsten leading-snug">
+          <p class="font-serif italic text-sm sm:text-lg text-amberTungsten leading-snug">
             “And here is my last character, <span class="underline decoration-amberTungsten/50 underline-offset-4">Sridhar</span>—a village guy who came to the city to feed his stomach and his loved ones back home. A hard-working fellow, slowly learning city life and how cash dictates human value.”
           </p>
 
@@ -394,15 +529,30 @@
             SRIDHAR
           </h2>
 
-          <blockquote class="border-l-2 border-amberTungsten pl-3.5 sm:pl-6 py-1 text-xs sm:text-lg text-creamPaper/95 leading-relaxed">
+          <blockquote class="p-3.5 sm:p-5 rounded-xl bg-surfaceCard/80 border-l-2 border-amberTungsten text-xs sm:text-base text-creamPaper/95 leading-relaxed shadow-lg">
             <p>
               “I’m always the one who laughs first and pulling everyone’s leg in the group. I’ll roast you right over chai, and before you can even reach for your wallet, I’ve already paid the bill. Back in my village, we didn’t have much—now that I earn a little in the city, I tease my friends all day just to hide how much I actually care about them.”
             </p>
           </blockquote>
+
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-[10px]">
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>ROASTING SPEED</span><span class="text-amberTungsten">97%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-[97%]"></div></div>
+            </div>
+            <div class="p-2 rounded-lg bg-surfaceCard border border-white/10">
+              <div class="flex justify-between text-mutedStone mb-1"><span>LOYALTY & HEART</span><span class="text-amberTungsten">100%</span></div>
+              <div class="w-full h-1 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-amberTungsten w-full"></div></div>
+            </div>
+          </div>
         </div>
 
         <div class="col-span-5">
-          <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+          <div class="viewfinder-frame aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl relative flex items-center justify-center">
+            <div class="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded bg-obsidian/75 font-mono text-[9px] text-amberTungsten">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberTungsten"></span>
+              <span>CAM A • 35MM</span>
+            </div>
             <img data-char="sridhar" alt="Sridhar" class="hidden w-full h-full object-cover" style="object-position: center 20%;" />
             <div class="vf-fallback text-center p-4 space-y-1">
               <span class="font-mono text-[10px] text-amberTungsten block">REC • FRAME 06</span>
@@ -415,43 +565,55 @@
 
     <!-- ==================== SLIDE 09: THE COLLISION ==================== -->
     <section class="slide flex-col justify-center w-full" data-title="09. The Collision">
-      <div class="space-y-6 w-full">
+      <div class="space-y-5 w-full">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberTungsten">09 // The Pressure Cooker</span>
             <h2 class="font-serif text-4xl sm:text-5xl font-bold text-creamPaper mt-1">Well, these are my characters.</h2>
           </div>
-          <span class="font-mono text-xs text-mutedStone">5:00 PM — 12:00 AM</span>
+          <span class="font-mono text-xs text-amberTungsten px-3 py-1 rounded-full bg-surfaceCard border border-amberTungsten/30">5:00 PM — 12:00 AM // 7 HOURS</span>
+        </div>
+
+        <!-- Interactive Visual 7-Hour Pressure Cooker Timeline -->
+        <div class="p-3.5 rounded-xl bg-surfaceCard border border-white/10">
+          <div class="flex items-center justify-between font-mono text-[10px] text-mutedStone mb-2">
+            <span>05:00 PM • UNLOCKED DOOR</span>
+            <span class="text-amberTungsten">08:30 PM • ROOMMATES RETURN</span>
+            <span class="text-crimsonAlert font-bold">12:00 AM • BOILING POINT</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-obsidian overflow-hidden">
+            <div class="w-full h-full bg-gradient-to-r from-amberTungsten/50 via-amberTungsten to-crimsonAlert"></div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
-          <div class="p-4 rounded-xl bg-surfaceCard border border-crimsonAlert/40">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-crimsonAlert/40 hover:border-crimsonAlert transition">
             <span class="font-mono text-[11px] text-crimsonAlert block mb-1">01 // KARTHIK</span>
             <p class="text-creamPaper/90">A short-tempered man with a past he can't wash off.</p>
           </div>
-          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 hover:border-amberTungsten/40 transition">
             <span class="font-mono text-[11px] text-amberTungsten block mb-1">02 // SRIDHAR</span>
             <p class="text-creamPaper/90">A generous joker who roasts everyone and pays for it all.</p>
           </div>
-          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 hover:border-amberTungsten/40 transition">
             <span class="font-mono text-[11px] text-amberTungsten block mb-1">03 // MAHESH ANNA</span>
             <p class="text-creamPaper/90">A designer whose home looks like a film set.</p>
           </div>
-          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 hover:border-amberTungsten/40 transition">
             <span class="font-mono text-[11px] text-amberTungsten block mb-1">04 // MANJA</span>
             <p class="text-creamPaper/90">A manager who is the boss of everyone except the people in this room.</p>
           </div>
-          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 hover:border-amberTungsten/40 transition">
             <span class="font-mono text-[11px] text-amberTungsten block mb-1">05 // PRAKYATH</span>
             <p class="text-creamPaper/90">A charmer who owns a lie like a truth.</p>
           </div>
-          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10">
+          <div class="p-4 rounded-xl bg-surfaceCard border border-white/10 hover:border-amberTungsten/40 transition">
             <span class="font-mono text-[11px] text-amberTungsten block mb-1">06 // SHILPA</span>
             <p class="text-creamPaper/90">A girl caught between who she wants to be and who she's allowed to be.</p>
           </div>
         </div>
 
-        <div class="p-6 rounded-2xl bg-surfaceCard border border-amberTungsten/40 text-center space-y-2">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-surfaceCard via-surfaceHover to-surfaceCard border border-amberTungsten/40 text-center space-y-2 shadow-xl">
           <h3 class="font-serif text-2xl sm:text-3xl font-bold text-amberTungsten">
             One apartment. Six people. One night that nobody will remember the same way.
           </h3>
@@ -475,10 +637,10 @@
           </p>
         </div>
 
-        <div class="p-6 sm:p-8 rounded-2xl bg-surfaceCard border border-amberTungsten/50 shadow-2xl space-y-3">
-          <div class="flex items-center justify-between font-mono text-xs text-amberTungsten">
-            <span>OFFICIAL LOGLINE</span>
-            <span>RUNTIME: ~125 MIN</span>
+        <div class="blueprint-grid p-6 sm:p-8 rounded-2xl bg-surfaceCard border border-amberTungsten/50 shadow-2xl space-y-3 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-amberTungsten pb-2 border-b border-white/10">
+            <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amberTungsten"></span> OFFICIAL LOGLINE</span>
+            <span>SINGLE-LOCATION • ~125 MIN</span>
           </div>
           <p class="font-serif text-2xl sm:text-3xl text-creamPaper leading-snug">
             When Prakyath sneaks a mysterious woman into his apartment promising his roommates are out for the night, their unexpected return turns a simple cover-up into a seven-hour pressure cooker—where his lies and truths must save them all, even as they threaten to tear everyone apart.
@@ -514,14 +676,26 @@
                 Then comes a reveal that makes you feel <span class="text-crimsonAlert font-semibold">guilty for ever having laughed in the first place</span>. From that moment on, all you can do is hold your breath and pray your favorite characters make it out of the mayhem intact.
               </p>
 
-              <div class="pt-4 border-t border-white/15 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider">
-                <span class="text-amberTungsten font-bold">01. Smile (Comedy)</span>
-                <span class="text-white/30">→</span>
-                <span class="text-creamPaper font-bold">02. Edge of Seat (Thriller)</span>
-                <span class="text-white/30">→</span>
-                <span class="text-crimsonAlert font-bold">03. The Guilt (Reveal)</span>
-                <span class="text-white/30">→</span>
-                <span class="text-amberTungsten font-bold">04. Hope (Mayhem)</span>
+              <!-- SVG Tension Curve -->
+              <div class="pt-3 border-t border-white/15 space-y-2">
+                <svg class="w-full h-10 overflow-visible" viewBox="0 0 400 36" fill="none">
+                  <path d="M0 28 Q 70 12, 130 20 T 250 12 L 295 32 L 340 6 L 400 14" stroke="url(#tensionGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="295" cy="32" r="4" fill="#C84B31"/>
+                  <defs>
+                    <linearGradient id="tensionGrad" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#D49B35"/>
+                      <stop offset="65%" stop-color="#F4F1EA"/>
+                      <stop offset="78%" stop-color="#C84B31"/>
+                      <stop offset="100%" stop-color="#D49B35"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                  <span class="text-amberTungsten font-bold">01. Smile (Comedy)</span>
+                  <span class="text-creamPaper font-bold">02. Edge of Seat (Thriller)</span>
+                  <span class="text-crimsonAlert font-bold">03. The Guilt (Reveal)</span>
+                  <span class="text-amberTungsten font-bold">04. Hope (Mayhem)</span>
+                </div>
               </div>
             </div>
 
@@ -714,7 +888,7 @@
         </div>
 
         <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-surfaceCard border border-amberTungsten/40 shadow-2xl flex items-center justify-center">
-          <iframe id="youtubePlayer" class="hidden w-full h-full" src="" title="SANDWICH Showreel Teaser" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe id="youtubePlayer" loading="lazy" class="hidden w-full h-full" src="" title="SANDWICH Showreel Teaser" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
           <div id="youtubePlaceholder" class="text-center p-6 sm:p-10 space-y-3 max-w-lg">
             <div class="w-14 h-14 rounded-full bg-amberTungsten/15 border border-amberTungsten/40 text-amberTungsten flex items-center justify-center mx-auto">
@@ -946,13 +1120,14 @@
       charImages.forEach(function (img) {
         const name = img.getAttribute('data-char');
         const fallback = img.parentElement.querySelector('.vf-fallback');
+        img.decoding = 'async';
         const candidates = [
-          'images/' + name + '.png.png',
-          'images/' + name + '.png.jpg',
-          'images/' + name + '.jpg',
           'images/' + name + '.png',
+          'images/' + name + '.jpg',
           'images/' + name + '.jpeg',
-          'images/' + name + '.webp'
+          'images/' + name + '.webp',
+          'images/' + name + '.png.png',
+          'images/' + name + '.png.jpg'
         ];
         let attempt = 0;
         function tryNext() {
